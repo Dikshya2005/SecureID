@@ -1,0 +1,9 @@
+<section class="card dashboard-card">
+  <h2>Your Profile</h2>
+  <div class="profile-grid">
+    <div><strong>Username</strong></div><div><%= user.username %></div>
+    <div><strong>Role</strong></div><div><%= user.role %></div>
+    <div><strong>Registered</strong></div><div><%= user.created_at %></div>
+    <div><strong>Last Login</strong></div><div><%= user.last_login || 'Never' %></div>
+  </div>
+</section>

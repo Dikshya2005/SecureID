@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="centered-layout">
+    <section class="card auth-card">
+      <h1>Verify Your Account</h1>
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+      <p class="info-text">Enter the OTP sent to your email to complete registration.</p>
+      <form action="/verify-registration" method="POST" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="otp">One-Time Password</label>
+        <input id="otp" name="otp" required>
+        <button class="primary-btn" type="submit">Verify</button>
+      </form>
+      <p class="footer-text"><a href="/register">Back to Registration</a></p>
+    </section>
+  </main>
+</body>
+</html>

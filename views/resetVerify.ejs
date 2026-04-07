@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify your reset code and set a new password">
+  <title><%= title %> — Secure Auth</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="centered-layout">
+    <section class="card auth-card">
+      <h1>Set New Password</h1>
+      <p class="info-text">Enter the reset code from your email and choose a secure new password.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <form action="/reset/verify" method="POST" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label for="otp">Reset Code</label>
+        <input id="otp" name="otp" type="text" placeholder="Enter 6-digit code" required autocomplete="one-time-code" inputmode="numeric" maxlength="6">
+
+        <label for="password">New Password</label>
+        <input id="password" type="password" name="password" placeholder="Create a strong password" required autocomplete="new-password">
+
+        <button class="primary-btn" type="submit">Reset Password</button>
+      </form>
+
+      <p class="footer-text"><a href="/login">← Back to login</a></p>
+    </section>
+  </main>
+</body>
+</html>

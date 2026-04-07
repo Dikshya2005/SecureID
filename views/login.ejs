@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to Secure Auth System">
+  <title><%= title %> — Secure Auth</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="centered-layout">
+    <section class="card auth-card">
+      <h1>Welcome Back</h1>
+      <p class="info-text">Sign in to your account to continue.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+      <% if (success) { %>
+        <div class="alert alert-success"><%= success %></div>
+      <% } %>
+
+      <form action="/login" method="POST" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter your username" value="<%= values.username || '' %>" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+
+        <% if (captchaQuestion) { %>
+          <div class="captcha-row">
+            <span class="captcha-box"><%= captchaQuestion %></span>
+            <button type="button" class="secondary-btn" id="refreshCaptcha">↻ Refresh</button>
+          </div>
+          <label for="captcha">Solve the equation above</label>
+          <input id="captcha" name="captcha" type="text" placeholder="Your answer" required autocomplete="off">
+        <% } %>
+
+        <button class="primary-btn" type="submit">Sign In</button>
+      </form>
+
+      <p class="footer-text">Don't have an account? <a href="/register">Create one</a></p>
+      <p class="footer-text"><a href="/reset">Forgot your password?</a></p>
+    </section>
+  </main>
+  <script src="/js/captchaRefresh.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a new secure account">
+  <title><%= title %> — Secure Auth</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="centered-layout">
+    <section class="card auth-card">
+      <h1>Create Account</h1>
+      <p class="info-text">Fill in the details below to get started.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success"><%= success %></div>
+      <% } %>
+
+      <form action="/register" method="POST" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Choose a username" value="<%= values.username || '' %>" required autocomplete="username">
+
+        <label for="email">Email Address</label>
+        <input id="email" type="email" name="email" placeholder="you@example.com" value="<%= values.email || '' %>" required autocomplete="email">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="Create a strong password" autocomplete="new-password" required>
+
+        <div class="password-meter">
+          <div id="meterBar" class="meter-bar"></div>
+        </div>
+        <div id="passwordTips" class="password-tips">
+          <p>Use 12+ characters with uppercase, lowercase, numbers, and symbols.</p>
+        </div>
+
+        <div class="captcha-row">
+          <span class="captcha-box"><%= captchaQuestion %></span>
+          <button type="button" class="secondary-btn" id="refreshCaptcha">↻ Refresh</button>
+        </div>
+        <label for="captcha">Solve the equation above</label>
+        <input id="captcha" name="captcha" type="text" placeholder="Your answer" required autocomplete="off">
+
+        <button class="primary-btn" type="submit">Create Account</button>
+      </form>
+
+      <p class="footer-text">Already have an account? <a href="/login">Sign in</a></p>
+    </section>
+  </main>
+  <script src="/js/passwordStrength.js"></script>
+  <script src="/js/captchaRefresh.js"></script>
+</body>
+</html>

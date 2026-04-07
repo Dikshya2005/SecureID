@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your secure dashboard">
+  <title><%= title %> — Secure Auth</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container flex-between">
+      <h1>🔐 Secure Auth</h1>
+      <form action="/logout" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="secondary-btn" type="submit">Sign Out</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container dashboard-grid">
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <section class="dashboard-card">
+      <h2>Your Profile</h2>
+      <div class="profile-grid">
+        <div><strong>Username</strong></div><div><%= user.username %></div>
+        <div><strong>Email</strong></div><div><%= user.email || '—' %></div>
+        <div><strong>Role</strong></div><div><%= user.role %></div>
+        <div><strong>Registered</strong></div><div><%= user.created_at ? new Date(user.created_at).toLocaleDateString() : '—' %></div>
+        <div><strong>Last Login</strong></div><div><%= user.last_login ? new Date(user.last_login).toLocaleString() : 'First login' %></div>
+      </div>
+    </section>
+
+    <section class="dashboard-card">
+      <h3>Security Features Active</h3>
+      <ul>
+        <li>Passwords encrypted with bcrypt (12 rounds)</li>
+        <li>Math CAPTCHA on login and registration</li>
+        <li>Email-based OTP multi-factor authentication</li>
+        <li>Session-based secure access with httpOnly cookies</li>
+        <li>Account lockout after 5 failed attempts</li>
+        <li>Password history enforcement</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

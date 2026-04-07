@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin login panel">
+  <title><%= title %> — Secure Auth</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="centered-layout">
+    <section class="card auth-card">
+      <h1>Admin Panel</h1>
+      <p class="info-text">Enter administrator credentials to access the dashboard.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <form action="/admin/login" method="POST" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label for="username">Admin Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter admin username" required autocomplete="username">
+
+        <label for="password">Admin Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter admin password" required autocomplete="current-password">
+
+        <button class="primary-btn" type="submit">Access Dashboard</button>
+      </form>
+
+      <p class="footer-text"><a href="/login">← Back to user login</a></p>
+    </section>
+  </main>
+</body>
+</html>

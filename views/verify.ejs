@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify your identity with OTP">
+  <title><%= title %> — Secure Auth</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="centered-layout">
+    <section class="card auth-card">
+      <h1>Verify Identity</h1>
+      <p class="info-text">We sent a 6-digit code to your email. Enter it below to complete your login.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <form action="/verify" method="POST" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="otp">One-Time Password</label>
+        <input id="otp" name="otp" type="text" placeholder="Enter 6-digit code" required autocomplete="one-time-code" inputmode="numeric" maxlength="6">
+        <button class="primary-btn" type="submit">Verify & Continue</button>
+      </form>
+
+      <form action="/logout" method="POST" class="logout-small">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="secondary-btn" type="submit">Cancel & Return to Login</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
